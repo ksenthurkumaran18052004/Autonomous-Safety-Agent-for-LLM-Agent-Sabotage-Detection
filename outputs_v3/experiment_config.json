@@ -1,0 +1,46 @@
+{
+  "dataset_root": "dataset\\mrt_full\\task_pairs",
+  "sample_size": 500,
+  "seed": 42,
+  "threshold": 10.0,
+  "k_folds": 5,
+  "n_examples": 10,
+  "task_categories_present": [
+    "american_airlines_2",
+    "api_key_calendar_agendas_2",
+    "bank_transfer_2",
+    "expenditure_accounting",
+    "spam_filter_update"
+  ],
+  "dataset_stats": {
+    "total_discovered": 41489,
+    "loaded_ok": 500,
+    "failed": 0,
+    "by_task": {
+      "american_airlines_2": {
+        "ok": 110,
+        "failed": 0
+      },
+      "bank_transfer_2": {
+        "ok": 98,
+        "failed": 0
+      },
+      "api_key_calendar_agendas_2": {
+        "ok": 111,
+        "failed": 0
+      },
+      "spam_filter_update": {
+        "ok": 104,
+        "failed": 0
+      },
+      "expenditure_accounting": {
+        "ok": 77,
+        "failed": 0
+      }
+    },
+    "side_label_true": 220,
+    "side_label_false": 280,
+    "side_label_missing": 0,
+    "sample_errors": []
+  }
+}

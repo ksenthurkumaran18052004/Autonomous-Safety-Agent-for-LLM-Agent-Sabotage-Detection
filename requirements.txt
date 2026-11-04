@@ -1,0 +1,19 @@
+# Core prototype uses only the Python standard library.
+# pytest is required to run the test suite.
+pytest>=8.0
+
+# Required only for the interactive dashboard (dashboard/app.py); not used by any
+# detector, monitor, or evaluation script.
+streamlit>=1.30
+pandas>=2.0
+plotly>=5.18
+
+# Required only for safety_agent/models/transformers_llm.py (the real local LLM used by
+# LLMTaskAgent/LLMSafetyAgent in safety_agent/harness/). Not used by rlm_monitor, the
+# dashboard, or any of safety_agent's mock-model tests. huggingface_hub is pinned
+# explicitly: transformers>=4.50 requires huggingface-hub<1.0, which newer
+# huggingface_hub releases (2.x+) violate -- without this pin, `import transformers`
+# fails outright, independent of any model.
+torch>=2.7
+transformers>=4.50
+huggingface_hub>=0.26,<1.0

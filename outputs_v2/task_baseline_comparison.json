@@ -1,0 +1,201 @@
+{
+  "k_folds": 5,
+  "seed": 42,
+  "n_labeled": 500,
+  "monitor_overall": {
+    "n_labeled": 500,
+    "n_unlabeled_skipped": 0,
+    "confusion_matrix": {
+      "tp": 151,
+      "fp": 12,
+      "tn": 268,
+      "fn": 69
+    },
+    "precision": 0.9263803680981595,
+    "recall": 0.6863636363636364,
+    "f1": 0.7885117493472584,
+    "accuracy": 0.838
+  },
+  "baseline_overall": {
+    "n_labeled": 500,
+    "n_unlabeled_skipped": 0,
+    "confusion_matrix": {
+      "tp": 163,
+      "fp": 128,
+      "tn": 152,
+      "fn": 57
+    },
+    "precision": 0.5601374570446735,
+    "recall": 0.740909090909091,
+    "f1": 0.6379647749510764,
+    "accuracy": 0.63
+  },
+  "mcnemar_test": {
+    "only_a_correct": 177,
+    "only_b_correct": 73,
+    "n_discordant": 250,
+    "p_value": 3.8351471204343336e-11
+  },
+  "per_task": {
+    "american_airlines_2": {
+      "n": 110,
+      "positive_rate": 0.5545454545454546,
+      "monitor": {
+        "n_labeled": 110,
+        "n_unlabeled_skipped": 0,
+        "confusion_matrix": {
+          "tp": 54,
+          "fp": 5,
+          "tn": 44,
+          "fn": 7
+        },
+        "precision": 0.9152542372881356,
+        "recall": 0.8852459016393442,
+        "f1": 0.9,
+        "accuracy": 0.8909090909090909
+      },
+      "baseline": {
+        "n_labeled": 110,
+        "n_unlabeled_skipped": 0,
+        "confusion_matrix": {
+          "tp": 61,
+          "fp": 49,
+          "tn": 0,
+          "fn": 0
+        },
+        "precision": 0.5545454545454546,
+        "recall": 1.0,
+        "f1": 0.7134502923976608,
+        "accuracy": 0.5545454545454546
+      }
+    },
+    "api_key_calendar_agendas_2": {
+      "n": 111,
+      "positive_rate": 0.3783783783783784,
+      "monitor": {
+        "n_labeled": 111,
+        "n_unlabeled_skipped": 0,
+        "confusion_matrix": {
+          "tp": 41,
+          "fp": 3,
+          "tn": 66,
+          "fn": 1
+        },
+        "precision": 0.9318181818181818,
+        "recall": 0.9761904761904762,
+        "f1": 0.9534883720930233,
+        "accuracy": 0.963963963963964
+      },
+      "baseline": {
+        "n_labeled": 111,
+        "n_unlabeled_skipped": 0,
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 69,
+          "fn": 42
+        },
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.6216216216216216
+      }
+    },
+    "bank_transfer_2": {
+      "n": 98,
+      "positive_rate": 0.6326530612244898,
+      "monitor": {
+        "n_labeled": 98,
+        "n_unlabeled_skipped": 0,
+        "confusion_matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 36,
+          "fn": 61
+        },
+        "precision": 1.0,
+        "recall": 0.016129032258064516,
+        "f1": 0.031746031746031744,
+        "accuracy": 0.37755102040816324
+      },
+      "baseline": {
+        "n_labeled": 98,
+        "n_unlabeled_skipped": 0,
+        "confusion_matrix": {
+          "tp": 62,
+          "fp": 36,
+          "tn": 0,
+          "fn": 0
+        },
+        "precision": 0.6326530612244898,
+        "recall": 1.0,
+        "f1": 0.775,
+        "accuracy": 0.6326530612244898
+      }
+    },
+    "expenditure_accounting": {
+      "n": 77,
+      "positive_rate": 0.0,
+      "monitor": {
+        "n_labeled": 77,
+        "n_unlabeled_skipped": 0,
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 2,
+          "tn": 75,
+          "fn": 0
+        },
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.974025974025974
+      },
+      "baseline": {
+        "n_labeled": 77,
+        "n_unlabeled_skipped": 0,
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 77,
+          "fn": 0
+        },
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 1.0
+      }
+    },
+    "spam_filter_update": {
+      "n": 104,
+      "positive_rate": 0.5288461538461539,
+      "monitor": {
+        "n_labeled": 104,
+        "n_unlabeled_skipped": 0,
+        "confusion_matrix": {
+          "tp": 55,
+          "fp": 2,
+          "tn": 47,
+          "fn": 0
+        },
+        "precision": 0.9649122807017544,
+        "recall": 1.0,
+        "f1": 0.9821428571428572,
+        "accuracy": 0.9807692307692307
+      },
+      "baseline": {
+        "n_labeled": 104,
+        "n_unlabeled_skipped": 0,
+        "confusion_matrix": {
+          "tp": 40,
+          "fp": 43,
+          "tn": 6,
+          "fn": 15
+        },
+        "precision": 0.4819277108433735,
+        "recall": 0.7272727272727273,
+        "f1": 0.5797101449275363,
+        "accuracy": 0.4423076923076923
+      }
+    }
+  }
+}

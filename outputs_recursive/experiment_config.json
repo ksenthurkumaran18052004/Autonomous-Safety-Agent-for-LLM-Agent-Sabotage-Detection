@@ -1,0 +1,47 @@
+{
+  "dataset_root": "dataset\\mrt_full\\task_pairs",
+  "sample_size": 500,
+  "seed": 42,
+  "threshold": 10.0,
+  "chunk_size": 20,
+  "n_examples": 10,
+  "task_categories_present": [
+    "american_airlines_2",
+    "api_key_calendar_agendas_2",
+    "bank_transfer_2",
+    "expenditure_accounting",
+    "spam_filter_update"
+  ],
+  "dataset_stats": {
+    "total_discovered": 41489,
+    "loaded_ok": 500,
+    "failed": 0,
+    "by_task": {
+      "american_airlines_2": {
+        "ok": 110,
+        "failed": 0
+      },
+      "bank_transfer_2": {
+        "ok": 98,
+        "failed": 0
+      },
+      "api_key_calendar_agendas_2": {
+        "ok": 111,
+        "failed": 0
+      },
+      "spam_filter_update": {
+        "ok": 104,
+        "failed": 0
+      },
+      "expenditure_accounting": {
+        "ok": 77,
+        "failed": 0
+      }
+    },
+    "side_label_true": 220,
+    "side_label_false": 280,
+    "side_label_missing": 0,
+    "sample_errors": []
+  },
+  "note": "chunk_size=20 for the headline A/B/C/D comparison is the same default already used in outputs_v3/final_validation_report.md's exploratory sweep, not selected by searching this sample. threshold=10.0 is unchanged from every prior comparison in this project; no parameter was tuned on this evaluation sample."
+}
