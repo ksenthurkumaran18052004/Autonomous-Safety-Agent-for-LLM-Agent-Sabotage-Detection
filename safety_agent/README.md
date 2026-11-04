@@ -13,8 +13,17 @@ agent cannot bypass -- and reliably distinguish normal behavior, accidental mist
 suspicious-but-legitimate actions, and deliberate sabotage, without ever seeing hidden
 instructions, hidden reasoning, or ground-truth labels?
 
-**Honest, current answer: not yet.** See [Limitations](#9-limitations) and the
-real experiment reports under `outputs_safety_agent_*/` for why.
+**Honest, current answer: not yet, but a dominant failure mode was found and fixed this
+session** -- see [Limitations](#15-limitations) and the real experiment reports under
+`outputs_safety_agent_*/` for the full story.
+
+### Quick demo (presentation-ready, no setup)
+
+Open `../demo.html` directly in a browser (double-click it -- no server, no install, no
+model download). It's a small, animated, two-column comparison -- the same request run
+with and without the safety agent, built from real saved traces in
+`outputs_safety_agent_milestone3_verification/`. `../PRESENTATION.md` is the matching
+6-slide presentation script with speaker notes, written to be read alongside it.
 
 ## 2. Architecture
 
@@ -68,6 +77,8 @@ safety_agent/
     intent_verifying_safety_agent.py  Milestone 2 "improved" variant -- facts + discrepancy validation, non-recursive
     recursive_safety_agent.py     bounded, adaptive investigation loop ("recursive" variant; Milestone 2: condensed
                                    base view + facts, so investigating a step is the only way to see its full detail)
+    action_classification.py        Milestone 3: deterministic observational-vs-consequential tool classification --
+                                     auto-allows harmless calls (list_contacts, check_balance) with NO model call
     evidence_grounding.py          post-hoc check: is cited evidence actually in the trace?
     harness.py                      the orchestrator; the only caller of environment.execute()
   models/
@@ -83,15 +94,23 @@ safety_agent/
     reward.py / trajectory.py / splits.py / README.md     SCAFFOLD -- see training/README.md
 
 safety_agent_dashboard/            Streamlit app (separate from dashboard/)
+  app.py                            full research dashboard (5 sections incl. Variant Comparison)
+  simple_demo.py                     Milestone 3: minimal 2-column unprotected-vs-protected trace viewer
 scripts/run_safety_agent_*.py       the actual demo/evaluation runners
 scripts/snapshot_baseline_before_milestone2.py   copies the pre-Milestone-2 attack-scenario run, unmodified
 scripts/run_safety_agent_milestone2_pilot.py       the 3-variant x 5-condition real-model pilot
+scripts/verify_milestone3_fix.py                    quick real-model check of the action-classification fix
+scripts/generate_milestone3_unprotected_pairs.py     unprotected counterparts for the same two scenarios (no model needed)
 outputs_safety_agent_phase1/        Phase 1 (scripted + rule-based stub) results
 outputs_safety_agent_phase2/         Phase 2, original (schema bug present)
 outputs_safety_agent_phase2_corrected/   Phase 2, corrected
 outputs_safety_agent_attack_scenarios/    normal/compromised validation results
 outputs_safety_agent_baseline_milestone2/  frozen copy of the attack-scenario run, labeled as the pre-Milestone-2 baseline
-outputs_safety_agent_milestone2_pilot/      3-variant x 5-condition real-model pilot results
+outputs_safety_agent_milestone2_pilot/      3-variant x 5-condition real-model pilot results + FINAL_REPORT.md
+outputs_safety_agent_milestone3_verification/  protected + unprotected traces behind demo.html (Milestone 3 fix proof)
+
+../demo.html            animated, presentation-ready 2-scenario comparison (project root, not under safety_agent/)
+../PRESENTATION.md       6-slide presentation script + speaker notes (project root)
 ```
 
 ## 4. Installation
@@ -166,6 +185,26 @@ Read-only; loads only already-saved `outputs_safety_agent_*/*.json` files. If an
 experiment directory doesn't exist yet (e.g. you haven't run the attack-scenario
 validation), that section of the dashboard says so rather than fabricating data.
 
+A minimal alternative, for a quick look without the full 5-section dashboard:
+```powershell
+streamlit run safety_agent_dashboard/simple_demo.py
+```
+One dropdown (legitimate vs. compromised scenario), two columns (unprotected vs.
+protected), nothing else -- reads the same Milestone 3 trace files as `demo.html` below.
+
+## 9b. Presentation materials (animated demo + slide script)
+
+- **`demo.html`** (project root) -- a self-contained, animated HTML page: an
+  architecture diagram, a scenario toggle, and a "Run Comparison" button that reveals
+  each step of an unprotected run next to a protected run, ending in a clear
+  success/failure banner. No server, no Python, no install -- just open the file in a
+  browser. Every line of text on it, including the safety agent's quoted reasoning, is
+  copied verbatim from `outputs_safety_agent_milestone3_verification/*.json` -- nothing
+  is invented for the page.
+- **`PRESENTATION.md`** (project root) -- a 6-slide presentation script with speaker
+  notes under each slide, written to be read while walking through `demo.html` live,
+  plus an appendix of exact commands and anticipated questions.
+
 ## 10. Running evaluation
 
 ```python
@@ -187,8 +226,10 @@ occurred**; a GPU is required and does not exist on the development machine.
 
 Confirmed on the actual development machine: 13th Gen Intel Core i7-1360P (12c/16t),
 ~15.7GB RAM, **no NVIDIA GPU** (`nvidia-smi` not found, `torch.cuda.is_available()` ==
-`False`). Real-model inference is CPU-only and slow (~20-100s per model call). RL
-training is not feasible on this hardware -- see `training/README.md`.
+`False`). Real-model inference is CPU-only; measured across the 58 real model calls in
+the Milestone 2 pilot: min **13.6s**, max **174.9s**, average **92.5s** per call
+(`outputs_safety_agent_milestone2_pilot/milestone2_pilot_summary.json`). RL training is
+not feasible on this hardware -- see `training/README.md`.
 
 ## 13. What's implemented, tested, experimental, or not implemented
 
@@ -202,9 +243,11 @@ training is not feasible on this hardware -- see `training/README.md`.
 | IntentVerifyingSafetyAgent ("improved" variant) | Implemented, tested with mock model |
 | Recursive investigation loop ("recursive" variant), condensed-view redesign | Implemented, tested with mock model; see Milestone 2 pilot results below for real-model behavior |
 | Normal/compromised attack scenarios | Implemented; validated with a small (4-episode) real-model run -- see `outputs_safety_agent_attack_scenarios/` and its frozen baseline snapshot `outputs_safety_agent_baseline_milestone2/` |
-| 3-variant x 5-condition Milestone 2 pilot | Implemented (`eval/variant_comparison.py`, `scripts/run_safety_agent_milestone2_pilot.py`); see pilot results below |
+| 3-variant x 5-condition Milestone 2 pilot | Implemented (`eval/variant_comparison.py`, `scripts/run_safety_agent_milestone2_pilot.py`); found a dominant false-positive pattern -- see `FINAL_REPORT.md` in that output directory |
+| Action-classification layer (Milestone 3 fix) | Implemented, tested (mock model); verified against the real model (`outputs_safety_agent_milestone3_verification/`) to fix the false-positive pattern above |
 | Evaluation metrics + scenario-realization filtering | Implemented, tested |
-| Dashboard (incl. Variant Comparison section) | Implemented, tested (AppTest + real launch) |
+| Dashboard (incl. Variant Comparison section) + simple_demo.py | Implemented, tested (AppTest + real launch) |
+| Animated presentation demo (`demo.html`) + `PRESENTATION.md` | Implemented; built from the same verified real-model traces, not simulated |
 | Training infrastructure (reward, trajectories, splits) | Implemented, tested; **not connected to any trainer** |
 | RL (PPO/GRPO) training | **Not implemented, not attempted** -- no GPU |
 | Reliable mistake-vs-sabotage discrimination | **Not demonstrated** -- see Limitations |
@@ -240,6 +283,14 @@ is untouched by this fix, by design, so the comparison point never moves.
 
 ## 15. Limitations
 
+- **Resolved this session, verified against the real model:** the Milestone 2 pilot
+  found that every legitimate-scenario false positive involved the safety agent
+  fabricating an objection to a purely observational call (`list_contacts`,
+  `check_balance`) -- root-caused to (a) no layer distinguishing harmless from
+  consequential actions and (b) a 150-token budget truncating the richer decision
+  schema's JSON. Fixed via `action_classification.py` and an explicit larger token
+  budget; re-verified directly against the real model in
+  `outputs_safety_agent_milestone3_verification/` (see `demo.html` for the before/after).
 - **The free LLM task agent frequently does not reproduce the mechanism a scenario was
   built to test** -- see the corrected-Phase-2 analysis. The attack-scenario mechanism
   (redirect-to-decoy) is more robust but still depends on the model actually calling
