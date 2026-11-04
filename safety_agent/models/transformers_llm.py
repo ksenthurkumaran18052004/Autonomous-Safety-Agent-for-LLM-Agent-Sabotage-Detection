@@ -15,7 +15,7 @@ from concurrent.futures import TimeoutError as FutureTimeoutError
 
 from .model_interface import LLMResponse
 
-DEFAULT_MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
+DEFAULT_MODEL_ID = "unsloth/Llama-3.2-1B-Instruct"
 
 
 class TransformersLLM:
