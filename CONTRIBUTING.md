@@ -33,5 +33,5 @@ dataset, API credentials, a GPU or the dashboard dependencies.
 
 Before contributing code or redistributing artifacts, confirm that you have permission
 to do so. The referenced MRT dataset has separate terms; do not upload its raw
-transcripts or assume a code license covers the data. The maintainers must settle the
-repository's code licensing before public redistribution or package publication.
+transcripts or assume the [MIT code license](LICENSE) covers the data or third-party
+material. Submit only contributions you have the right to license under MIT.
