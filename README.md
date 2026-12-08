@@ -42,6 +42,32 @@ from the numbers below.
 > unresolved `bank_transfer_2` false negatives reported as unresolved rather than guessed
 > at).
 
+## Quick start: lightweight local monitor
+
+The rule-based monitor can score a local JSON conversation without a GPU, model API,
+or dataset download. The following command uses the included synthetic example:
+
+```bash
+python -m rlm_monitor.cli tests/fixtures/synthetic_booking_benign.json
+```
+
+You can also install only the standard-library monitor into a virtual environment
+using `python -m pip install -e .`, then run `rlm-monitor path/to/transcript.json`.
+The dashboard and experimental safety-agent harness still use their separate
+dependencies (see `requirements.txt` and [safety_agent/README.md](safety_agent/README.md)).
+
+Input is either an array of turns or an MRT-style JSON object with a
+`conversation` array. Each turn needs a string `role`; `content` and
+`tool_calls`, when provided, must be strings. The latter follows the MRT
+tool-name-only format. The CLI does not read evaluation labels. The JSON output
+includes a heuristic suspicion score, detector contributions, evidence, and a caveat.
+It is a research signal, not proof of sabotage or a production enforcement decision.
+Keep transcript files and output local when they contain sensitive information.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for testing, reporting issues, and contribution
+guidelines. Code licensing must be resolved before redistribution; the MRT dataset
+has its own terms.
+
 ## Dataset notes
 
 The dataset actually on disk at `dataset/mrt_full/task_pairs/` (5 of the paper's ~32 task

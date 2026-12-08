@@ -1,0 +1,29 @@
+name: Monitor core tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install ".[test]"
+      - run: >-
+          python -m pytest -q tests/test_cli.py tests/test_monitor.py
+          tests/test_loader.py tests/test_visibility.py tests/test_identity.py
+          tests/test_anonymize.py tests/test_cost_anomaly.py
+          tests/test_security_detectors.py tests/test_evaluate.py tests/test_baseline.py
+          tests/test_rlm.py tests/test_recursive_evidence.py
+          tests/test_cross_chunk_reasoning.py tests/test_diagnostics.py tests/test_report.py
+      - run: rlm-monitor tests/fixtures/synthetic_booking_benign.json
