@@ -7,6 +7,7 @@ name = "rlm-sabotage-monitor"
 version = "0.1.0"
 description = "Research baseline for scoring observable anomalies in LLM agent transcripts"
 requires-python = ">=3.10"
+license = {file = "LICENSE"}
 dependencies = []
 
 [project.optional-dependencies]

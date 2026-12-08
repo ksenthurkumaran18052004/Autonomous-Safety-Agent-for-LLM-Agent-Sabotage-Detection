@@ -65,8 +65,9 @@ It is a research signal, not proof of sabotage or a production enforcement decis
 Keep transcript files and output local when they contain sensitive information.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for testing, reporting issues, and contribution
-guidelines. Code licensing must be resolved before redistribution; the MRT dataset
-has its own terms.
+guidelines. Original project source code is available under the [MIT License](LICENSE).
+The MRT dataset, reproduced third-party material, and dataset-derived artifacts are
+not relicensed by the project; the dataset's separate terms apply.
 
 ## Dataset notes
 
