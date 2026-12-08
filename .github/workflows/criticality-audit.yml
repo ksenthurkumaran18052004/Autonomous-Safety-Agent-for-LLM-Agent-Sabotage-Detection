@@ -1,0 +1,25 @@
+name: OpenSSF criticality audit
+
+on:
+  push:
+    branches: [criticality-audit]
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download the official pinned OpenSSF tool
+        run: |
+          curl --fail --silent --show-error --location -O https://github.com/ossf/criticality_score/releases/download/v2.0.4/criticality_score_2.0.4_linux_amd64.tar.gz
+          curl --fail --silent --show-error --location -O https://github.com/ossf/criticality_score/releases/download/v2.0.4/criticality_score_2.0.4_checksums.txt
+          grep 'criticality_score_2.0.4_linux_amd64.tar.gz$' criticality_score_2.0.4_checksums.txt | sha256sum --check --strict
+          tar -xzf criticality_score_2.0.4_linux_amd64.tar.gz
+      - name: Measure using the default OpenSSF scoring configuration
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          ./criticality_score -depsdev-disable -format=json https://github.com/ksenthurkumaran18052004/Autonomous-Safety-Agent-for-LLM-Agent-Sabotage-Detection https://github.com/ksenthurkumaran18052004/llm-automation-agent
